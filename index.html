@@ -4,16 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acompanhamento de obras</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
     
 </head>
 <body>
-    <header>
+    <header id="cabecalho-principal">
         <h1>Acompanhamento de Obras</h1>
         <p> Sistema web que permite cadastrar informações contratuais de obras.
         </p>
     </header>
     <main>
-        <section>
+        <section class="card">
             <h2>Seção 1: Cadastro de Obra</h2>
             <form>
                 <fieldset>
@@ -161,19 +164,19 @@
                     </select>
                 </fieldset>
 
-                <button type="submit">Cadastrar obra</button>
+                <button type="submit" class="botao">Cadastrar obra</button>
 
             </form>
         </section>
-        <section>
+        <section class="card">
             <h2>Seção 2: Acompanhamento das Obras</h2>
             
-            <ul>
+            <ul class="lista-informacoes">
                 <li>Informações dos contratos;</li>
                 <li>Controle de prazos;</li>
                 <li>Medições.</li>
             </ul>
-            <table>
+            <table class="tabela-obras">
                 <caption>Situação das obras</caption>
                 <thead>
                     <tr>
@@ -200,7 +203,7 @@
             alt="Exemplo de um painel de obras"
             >
         </section>
-        <section>
+        <section class="card">
             <h2>Seção 3: Demonstração do Acompanhamento</h2>
             <!-- preload="metadata" foi escolhido porque o vídeo está abaixo do conteúdo principal
     e não precisa ser carregado integralmente antes de o usuário decidir reproduzi-lo. -->

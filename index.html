@@ -16,12 +16,50 @@
         </p>
     </header>
     <nav class="navbar">
-    <ul class="menu">
-        <li><a href="#cabecalho-principal">Início</a></li>
-        <li><a href="#cadastro">Cadastro</a></li>
-        <li><a href="#acompanhamento">Acompanhamento</a></li>
-        <li><a href="#demonstracao">Demonstração</a></li>
-    </ul>
+
+        <a href="#cabecalho-principal" class="logo">Gestão de Obras</a>
+
+        <ul class="menu" id="menu-principal">
+
+            <li>
+                <a href="#cabecalho-principal" class="ativo">Início</a>
+            </li>
+
+            <li>
+                <a href="#cadastro">Cadastro</a>
+            </li>
+
+            <li class="tem-dropdown">
+                <a href="#acompanhamento">Acompanhamento ▾</a>
+
+                <ul class="dropdown">
+                    <li>
+                        <a href="#indicadores">Indicadores</a>
+                    </li>
+                    <li>
+                        <a href="#situacao-obras">Situação das obras</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#demonstracao">Demonstração</a>
+            </li>
+
+        </ul>
+
+        <button
+            type="button"
+            class="menu-hamburguer"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="menu-principal"
+        >
+            <span class="barra"></span>
+            <span class="barra"></span>
+            <span class="barra"></span>
+        </button>
+
     </nav>
     <main>
         <section class="card" id="cadastro">
@@ -222,7 +260,7 @@
         </section>
         <section class="card" id="acompanhamento">
             <h2>Seção 2: Acompanhamento das Obras</h2>
-            <h3>Indicadores de acompanhamento</h3>
+            <h3 id="indicadores">Indicadores de acompanhamento</h3>
 
                 <div class="grade-indicadores">
 
@@ -253,7 +291,7 @@
                 <li>Controle de prazos;</li>
                 <li>Medições.</li>
             </ul>
-            <table class="tabela-obras">
+            <table class="tabela-obras" id="situacao-obras">
                 <caption>Situação das obras</caption>
                 <thead>
                     <tr>

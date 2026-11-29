@@ -214,14 +214,22 @@ a:active {
 }
 
 /* Aula 07 - Barra de navegação com Flexbox */
+/* Aula 08 - Barra de navegação */
 
 .navbar {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     background-color: var(--cor-card);
     border-bottom: 1px solid var(--cor-borda);
-    padding: var(--espacamento);
+    padding: 1rem 2rem;
+
+    /* Sticky mantém a navegação disponível durante a rolagem,
+    preservando sua posição inicial no fluxo da página. */
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .menu {
@@ -344,4 +352,86 @@ a:active {
         grid-template-rows: none;
         grid-auto-flow: row;
     }
+}
+
+/* Identificação do sistema na navbar */
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--cor-primaria);
+}
+
+/* Estado ativo do menu */
+
+.menu a.ativo {
+    border-bottom: 2px solid var(--cor-primaria);
+}
+
+/* Aula 08 - Menu dropdown */
+
+.tem-dropdown {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    list-style: none;
+    padding: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tem-dropdown:hover .dropdown,
+.tem-dropdown:focus-within .dropdown {
+    display: block;
+}
+
+/* Aula 08 - Menu hambúrguer */
+
+.menu-hamburguer {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-hamburguer .barra {
+    width: 24px;
+    height: 3px;
+    background-color: var(--cor-primaria);
+}
+
+@media (max-width: 640px) {
+
+    .menu-hamburguer {
+        display: flex;
+    }
+
+    .menu {
+        display: none;
+    }
+}
+
+/* Padronização dos estados do logo */
+
+.logo:link,
+.logo:visited {
+    color: var(--cor-primaria);
+    text-decoration: none;
+}
+
+/* Compensação da altura da navbar sticky */
+
+html {
+    scroll-padding-top: 6rem;
 }

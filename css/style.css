@@ -212,3 +212,136 @@ a:hover {
 a:active {
     color: #000000;
 }
+
+/* Aula 07 - Barra de navegação com Flexbox */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cor-card);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: var(--espacamento);
+}
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem;
+    border-radius: var(--raio);
+}
+
+.menu a:hover {
+    background-color: var(--cor-fundo);
+}
+
+.menu a:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+}
+
+/* Aula 07 - Grade responsiva de indicadores */
+
+.grade-indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--espacamento);
+    margin-top: var(--espacamento);
+    margin-bottom: var(--espacamento);
+}
+
+.indicador {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 1.5rem;
+}
+
+.indicador h4 {
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
+
+.indicador p {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+#acompanhamento h3 {
+    font-size: 1.2rem;
+}
+
+/* Diferencia visualmente os indicadores de posição ímpar */
+
+.indicador:nth-child(odd) {
+    background-color: var(--cor-fundo);
+}
+
+/* Aula 07 - Organização dos campos do formulário */
+
+.grade-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--espacamento);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.campo input {
+    width: 100%;
+    margin: 0;
+}
+
+/* Aula 07 - Organização dos controles de seleção */
+
+.grupo-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.opcao input,
+.opcao label {
+    margin: 0;
+}
+
+/* Aula 07 - Organização das etapas previstas em duas colunas */
+
+.grade-etapas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(9, auto);
+    grid-auto-flow: column;
+    gap: 0.5rem 2rem;
+}
+
+@media (max-width: 700px) {
+    .grade-etapas {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+}

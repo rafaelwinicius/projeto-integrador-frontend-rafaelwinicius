@@ -83,5 +83,5 @@ Também é possível executar o projeto utilizando a extensão Live Server do Vi
 ## 7. Autor
 
 - Nome: Rafael Winicius da Silva e Sousa
-- RGM: PREENCHER
+- RGM: 49103563
 - Curso: Análise e Desenvolvimento de Sistemas

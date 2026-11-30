@@ -210,6 +210,77 @@ function atualizarIndicadores() {
 
 }
 
+// Aula 05 - Gráfico de distribuição das obras em Canvas
+
+function desenharGrafico() {
+
+    const canvas = document.querySelector("#grafico-obras");
+
+    if (canvas === null) {
+        return;
+    }
+
+    const contexto = canvas.getContext("2d");
+
+    if (contexto === null) {
+        return;
+    }
+
+    const categorias = [
+        { situacao: "Não iniciada", rotulo: "Não iniciadas", cor: "#737373" },
+        { situacao: "Em execução", rotulo: "Em execução", cor: "#2563eb" },
+        { situacao: "Paralisada", rotulo: "Paralisadas", cor: "#b45309" },
+        { situacao: "Concluída", rotulo: "Concluídas", cor: "#15803d" }
+    ];
+
+    const total = dadosObras.length;
+
+    contexto.clearRect(0, 0, canvas.width, canvas.height);
+
+    contexto.font = "15px Arial";
+
+    for (let i = 0; i < categorias.length; i++) {
+
+        const categoria = categorias[i];
+
+        const quantidade = dadosObras.filter(obra => {
+            return obra.situacao === categoria.situacao;
+        }).length;
+
+        const larguraBarra = total > 0
+            ? (quantidade / total) * 300
+            : 0;
+
+        const posicaoY = 18 + i * 50;
+
+        // Rótulo da categoria
+
+        contexto.fillStyle = "#262626";
+
+        contexto.fillText(categoria.rotulo, 10, posicaoY + 18);
+
+        // Fundo da barra
+
+        contexto.fillStyle = "#e5e5e5";
+
+        contexto.fillRect(140, posicaoY, 300, 26);
+
+        // Barra proporcional à quantidade de obras
+
+        contexto.fillStyle = categoria.cor;
+
+        contexto.fillRect(140, posicaoY, larguraBarra, 26);
+
+        // Quantidade de obras
+
+        contexto.fillStyle = "#262626";
+
+        contexto.fillText(quantidade, 454, posicaoY + 18);
+
+    }
+
+}
+
 function desenhar() {
 
     if (tabelaResultado === null ||
@@ -252,6 +323,8 @@ function desenhar() {
     atualizarResumo(obrasFiltradas);
 
     atualizarIndicadores();
+
+    desenharGrafico();
 
 }
 

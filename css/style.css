@@ -610,3 +610,39 @@ html {
     font-size: 0.9rem;
     font-weight: 600;
 }
+
+/* Aula 05 - Ícone SVG da navegação */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icone-logo {
+    width: 1.75rem;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* Aula 05 - Gráfico em Canvas */
+
+.painel-grafico {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: var(--espacamento);
+    margin-bottom: var(--espacamento);
+}
+
+.painel-grafico h3 {
+    margin-bottom: var(--espacamento);
+}
+
+#grafico-obras {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+}

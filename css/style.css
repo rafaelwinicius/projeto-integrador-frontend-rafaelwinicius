@@ -472,3 +472,141 @@ html {
     margin-bottom: var(--espacamento);
     font-weight: 600;
 }
+
+/* Aula 12 - Botões de revisão das obras */
+
+.botao-revisao {
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.botao-revisao:hover {
+    background-color: var(--cor-fundo);
+}
+
+.botao-revisao[aria-pressed="true"] {
+    background-color: #fff7ed;
+    color: #b45309;
+    border-color: #b45309;
+    font-weight: 600;
+}
+
+.botao-revisao:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 3px;
+}
+
+/* Aula 12 - Funcionamento do menu hambúrguer */
+
+.menu-hamburguer:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+
+    .menu.aberto {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 1rem;
+        background-color: var(--cor-card);
+        border-bottom: 1px solid var(--cor-borda);
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .menu .dropdown {
+        position: static;
+        min-width: 0;
+        box-shadow: none;
+    }
+
+}
+
+/* Aula 12 - Responsividade da tabela */
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: var(--espacamento);
+}
+
+.tabela-responsiva .tabela-obras {
+    min-width: 750px;
+    margin-bottom: 0;
+}
+
+.tabela-responsiva:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+
+    .grade-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 1rem;
+        min-width: 0;
+    }
+
+    .campo input,
+    select {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+}
+
+/* Aula 12 - Campo de busca */
+
+.campo-busca {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: var(--espacamento);
+}
+
+.campo-busca label {
+    font-weight: 600;
+}
+
+#busca-obras {
+    width: 100%;
+    max-width: 400px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+}
+
+#busca-obras:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+#mensagem-cadastro {
+    margin-top: var(--espacamento);
+    font-size: 0.9rem;
+    font-weight: 600;
+}

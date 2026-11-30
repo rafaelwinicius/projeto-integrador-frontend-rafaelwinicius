@@ -292,24 +292,26 @@
                 <li>Medições.</li>
             </ul>
             <table class="tabela-obras" id="situacao-obras">
+
                 <caption>Situação das obras</caption>
+
                 <thead>
                     <tr>
-                        <th>Obra</th>
-                        <th>Situação</th>
+                        <th scope="col">Obra</th>
+                        <th scope="col">Situação</th>
+                        <th scope="col">Executado</th>
+                        <th scope="col">Restante</th>
+                        <th scope="col">Classificação</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>Reforma da unidade A</td>
-                        <td>Em execução</td>
-                    </tr>
-                    <tr>
-                        <td>Reforma da unidade B</td>
-                        <td>Finalizado</td>
-                    </tr>
+
+                <tbody id="resultado-obras">
+                    <!-- Linhas geradas pelo JavaScript -->
                 </tbody>
+
             </table>
+
+            <p id="resumo-obras"></p>
             <a href="https://transparencia.codata.pb.gov.br/obras" target="_blank" rel="noopener noreferrer">
                 Clique no link para verificar mais informações
             </a>
@@ -343,7 +345,11 @@
         <p>Projeto Integrador - Acompanhamento de obras</p>
     </footer>
 
-    <script src="js/logica.js" defer></script>
+    <!-- Script desenvolvido na Atividade 09
+<script src="js/logica.js" defer></script>
+-->
+
+<script src="js/script.js" defer></script>
 
 </body>
 </html>

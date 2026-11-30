@@ -2,34 +2,44 @@
 
 const dadosObras = [
     {
+        id: 1,
         nome: "Reforma da unidade A",
         valor: 80000,
         percentualExecutado: 25,
-        situacao: "Em execução"
+        situacao: "Em execução",
+        emRevisao: false
     },
     {
+        id: 2,
         nome: "Reforma da unidade B",
         valor: 120000,
         percentualExecutado: 100,
-        situacao: "Concluída"
+        situacao: "Concluída",
+        emRevisao: false
     },
     {
+        id: 3,
         nome: "Construção da unidade C",
         valor: 250000,
         percentualExecutado: 60,
-        situacao: "Em execução"
+        situacao: "Em execução",
+        emRevisao: false
     },
     {
+        id: 4,
         nome: "Reforma da unidade D",
         valor: 90000,
         percentualExecutado: 40,
-        situacao: "Paralisada"
+        situacao: "Paralisada",
+        emRevisao: false
     },
     {
+        id: 5,
         nome: "Construção da unidade E",
         valor: 180000,
         percentualExecutado: 85,
-        situacao: "Em execução"
+        situacao: "Em execução",
+        emRevisao: false
     }
 ];
 
@@ -54,33 +64,6 @@ function classificarExecucao(percentualRestante) {
     }
 
 }
-// Processamento dos dados das obras com map
-
-const obrasProcessadas = dadosObras.map(obra => {
-
-    const restante = calcularRestante(obra.percentualExecutado);
-
-    const classificacao = classificarExecucao(restante);
-
-    return {
-        ...obra,
-        percentualRestante: restante,
-        classificacao: classificacao
-    };
-
-});
-
-// Seleção das obras com execução física pendente
-
-const obrasPendentes = obrasProcessadas.filter(obra => {
-    return obra.percentualRestante > 0;
-});
-
-// Cálculo do valor total contratado
-
-const valorTotalContratado = obrasProcessadas.reduce((acumulador, obra) => {
-    return acumulador + obra.valor;
-}, 0);
 
 // Função para criar uma linha da tabela de obras
 
@@ -105,31 +88,160 @@ function criarLinhaObra(obra) {
 
     // Aplicação da classe CSS conforme a classificação
 
-        if (obra.classificacao === "Não iniciada") {
-            classificacao.classList.add("fase-nao-iniciada");
-        } else if (obra.classificacao === "Fase inicial") {
-            classificacao.classList.add("fase-inicial");
-        } else if (obra.classificacao === "Fase avançada") {
-            classificacao.classList.add("fase-avancada");
-        } else if (obra.classificacao === "Execução integral") {
-            classificacao.classList.add("fase-integral");
-        }
+    if (obra.classificacao === "Não iniciada") {
+        classificacao.classList.add("fase-nao-iniciada");
+    } else if (obra.classificacao === "Fase inicial") {
+        classificacao.classList.add("fase-inicial");
+    } else if (obra.classificacao === "Fase avançada") {
+        classificacao.classList.add("fase-avancada");
+    } else if (obra.classificacao === "Execução integral") {
+        classificacao.classList.add("fase-integral");
+    }
 
-    linha.append(nome, situacao, executado, restante, classificacao);
+    // Criação do botão de revisão
+
+    const acoes = document.createElement("td");
+
+    const botaoRevisao = document.createElement("button");
+
+    botaoRevisao.type = "button";
+    botaoRevisao.textContent = "Marcar revisão";
+
+    botaoRevisao.classList.add("botao-revisao");
+
+    botaoRevisao.dataset.id = obra.id;
+    botaoRevisao.dataset.acao = "revisao";
+
+    botaoRevisao.setAttribute("aria-pressed", String(obra.emRevisao));
+
+    botaoRevisao.setAttribute("aria-label", `Marcar revisão: ${obra.nome}`);
+
+    acoes.append(botaoRevisao);
+
+    linha.append(nome, situacao, executado, restante, classificacao, acoes);
 
     return linha;
 
 }
 
-// Seleção do corpo da tabela
+// Seleção dos elementos da página
 
 const tabelaResultado = document.querySelector("#resultado-obras");
 
-// Inserção das obras na tabela
+const campoBusca = document.querySelector("#busca-obras");
 
-if (tabelaResultado !== null) {
+const resumoObras = document.querySelector("#resumo-obras");
 
-    for (const obra of obrasProcessadas) {
+// Função para calcular o resumo das obras
+
+function calcularResumo(listaObras) {
+
+    const valorTotal = listaObras.reduce((acumulador, obra) => {
+        return acumulador + obra.valor;
+    }, 0);
+
+    const pendentes = listaObras.filter(obra => {
+        return obra.percentualRestante > 0;
+    });
+
+    const emRevisao = listaObras.filter(obra => {
+        return obra.emRevisao === true;
+    });
+
+    return {
+        quantidade: listaObras.length,
+        valorTotal: valorTotal,
+        pendentes: pendentes.length,
+        emRevisao: emRevisao.length
+    };
+
+}
+
+// Função para atualizar o resumo na página
+
+function atualizarResumo(listaObras) {
+
+    const resumo = calcularResumo(listaObras);
+
+    resumoObras.textContent =
+        `Obras exibidas: ${resumo.quantidade} | ` +
+        `Valor contratado: ${resumo.valorTotal.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        })} | ` +
+        `Com execução pendente: ${resumo.pendentes} | ` +
+        `Marcadas para revisão: ${resumo.emRevisao}`;
+
+}
+
+// Função para atualizar a tabela de obras
+
+// Função para atualizar os indicadores gerais
+
+function atualizarIndicadores() {
+
+    const total = dadosObras.length;
+
+    const naoIniciadas = dadosObras.filter(obra => {
+        return obra.situacao === "Não iniciada";
+    }).length;
+
+    const emExecucao = dadosObras.filter(obra => {
+        return obra.situacao === "Em execução";
+    }).length;
+
+    const paralisadas = dadosObras.filter(obra => {
+        return obra.situacao === "Paralisada";
+    }).length;
+
+    const concluidas = dadosObras.filter(obra => {
+        return obra.situacao === "Concluída";
+    }).length;
+
+    document.querySelector("#indicador-total").textContent = total;
+
+    document.querySelector("#indicador-nao-iniciadas").textContent = naoIniciadas;
+
+    document.querySelector("#indicador-em-execucao").textContent = emExecucao;
+
+    document.querySelector("#indicador-paralisadas").textContent = paralisadas;
+
+    document.querySelector("#indicador-concluidas").textContent = concluidas;
+
+}
+
+function desenhar() {
+
+    if (tabelaResultado === null ||
+        campoBusca === null ||
+        resumoObras === null) {
+
+        console.error("Elementos necessários não encontrados.");
+        return;
+
+    }
+
+    const busca = campoBusca.value.trim().toLowerCase();
+
+    const obrasProcessadas = dadosObras.map(obra => {
+
+        const restante = calcularRestante(obra.percentualExecutado);
+
+        return {
+            ...obra,
+            percentualRestante: restante,
+            classificacao: classificarExecucao(restante)
+        };
+
+    });
+
+    const obrasFiltradas = obrasProcessadas.filter(obra => {
+        return obra.nome.toLowerCase().includes(busca);
+    });
+
+    tabelaResultado.replaceChildren();
+
+    for (const obra of obrasFiltradas) {
 
         const linha = criarLinhaObra(obra);
 
@@ -137,26 +249,221 @@ if (tabelaResultado !== null) {
 
     }
 
-} else {
+    atualizarResumo(obrasFiltradas);
 
-    console.error("Área de resultado das obras não encontrada.");
+    atualizarIndicadores();
+
+}
+
+// Evento de busca das obras
+
+function tratarBusca() {
+    desenhar();
+}
+
+function iniciarBusca() {
+
+    if (campoBusca !== null) {
+        campoBusca.addEventListener("input", tratarBusca);
+    }
 
 }
 
-// Apresentação do resumo das obras
+// Delegação de eventos da tabela de obras
 
-const resumoObras = document.querySelector("#resumo-obras");
+function tratarCliqueTabela(evento) {
 
-if (resumoObras !== null) {
+    const botao = evento.target.closest('button[data-acao="revisao"]');
 
-    resumoObras.textContent =
-        `Valor total contratado: ${valorTotalContratado.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        })} | Obras com execução física pendente: ${obrasPendentes.length}`;
+    if (botao === null) {
+        return;
+    }
 
-} else {
+    const idObra = Number(botao.dataset.id);
 
-    console.error("Área de resumo das obras não encontrada.");
+    const obra = dadosObras.find(item => {
+        return item.id === idObra;
+    });
+
+    if (obra === undefined) {
+        return;
+    }
+
+    obra.emRevisao = !obra.emRevisao;
+
+    desenhar();
+
+    // Recuperação do foco após o redesenho da tabela
+
+    const novoBotao = tabelaResultado.querySelector(
+        `button[data-id="${idObra}"]`
+    );
+
+    if (novoBotao !== null) {
+        novoBotao.focus();
+    }
 
 }
+
+// Registro do ouvinte de eventos da tabela
+
+function iniciarTabela() {
+
+    if (tabelaResultado !== null) {
+        tabelaResultado.addEventListener("click", tratarCliqueTabela);
+    }
+
+}
+
+// Seleção dos elementos do formulário
+
+const formularioObra = document.querySelector("#form-cadastro-obra");
+
+const mensagemCadastro = document.querySelector("#mensagem-cadastro");
+
+// Função para cadastrar uma nova obra
+
+function tratarCadastro(evento) {
+
+    evento.preventDefault();
+
+    const dadosFormulario = new FormData(formularioObra);
+
+    const nomeObra = dadosFormulario.get("nome-obra").trim();
+
+    const valorObra = Number(dadosFormulario.get("valor-contratado"));
+
+    if (nomeObra === "" ||
+        !Number.isFinite(valorObra) ||
+        valorObra <= 0) {
+
+        mensagemCadastro.textContent = "Informe um nome e um valor válido.";
+        return;
+
+    }
+
+    const novaObra = {
+        id: dadosObras.length + 1,
+        nome: nomeObra,
+        valor: valorObra,
+        percentualExecutado: 0,
+        situacao: "Não iniciada",
+        emRevisao: false,
+        empresaContratada: dadosFormulario.get("empresa-contratada"),
+        cnpj: dadosFormulario.get("cnpj"),
+        dataAssinatura: dadosFormulario.get("data-assinatura"),
+        prazoContratual: Number(dadosFormulario.get("prazo-contratual")),
+        emailContratada: dadosFormulario.get("email-contratada"),
+        telefoneResponsavel: dadosFormulario.get("telefone-responsavel"),
+        tipoIntervencao: dadosFormulario.get("tipo-intervencao"),
+        etapas: dadosFormulario.getAll("etapas"),
+        fiscalContrato: dadosFormulario.get("fiscal-contrato")
+    };
+
+    dadosObras.push(novaObra);
+
+    formularioObra.reset();
+
+    campoBusca.value = "";
+
+    desenhar();
+
+    mensagemCadastro.textContent =
+        `Obra "${nomeObra}" cadastrada com sucesso.`;
+
+}
+
+// Registro do evento de cadastro
+
+function iniciarCadastro() {
+
+    if (formularioObra !== null &&
+        mensagemCadastro !== null) {
+
+        formularioObra.addEventListener("submit", tratarCadastro);
+
+    }
+
+}
+
+// Seleção dos elementos do menu de navegação
+
+const botaoMenu = document.querySelector(".menu-hamburguer");
+
+const menuPrincipal = document.querySelector("#menu-principal");
+
+// Função para alterar o estado do menu
+
+function alterarMenu(aberto) {
+
+    menuPrincipal.classList.toggle("aberto", aberto);
+
+    botaoMenu.setAttribute("aria-expanded", String(aberto));
+
+    if (aberto) {
+        botaoMenu.setAttribute("aria-label", "Fechar menu");
+    } else {
+        botaoMenu.setAttribute("aria-label", "Abrir menu");
+    }
+
+}
+
+// Evento de clique no botão hambúrguer
+
+function tratarCliqueMenu() {
+
+    const aberto = botaoMenu.getAttribute("aria-expanded") === "true";
+
+    alterarMenu(!aberto);
+
+    if (!aberto) {
+
+        const primeiroLink = menuPrincipal.querySelector("a");
+
+        if (primeiroLink !== null) {
+            primeiroLink.focus();
+        }
+
+    }
+
+}
+
+// Fechamento do menu pela tecla Escape
+
+function tratarTecladoMenu(evento) {
+
+    if (evento.key === "Escape" &&
+        botaoMenu.getAttribute("aria-expanded") === "true") {
+
+        alterarMenu(false);
+
+        botaoMenu.focus();
+
+    }
+
+}
+
+// Registro dos eventos do menu
+
+function iniciarMenu() {
+
+    if (botaoMenu !== null && menuPrincipal !== null) {
+
+        botaoMenu.addEventListener("click", tratarCliqueMenu);
+
+        document.addEventListener("keydown", tratarTecladoMenu);
+
+    }
+
+}
+
+// Inicialização dos eventos
+
+iniciarBusca();
+iniciarTabela();
+iniciarCadastro();
+iniciarMenu();
+
+// Exibição inicial da tabela
+
+desenhar();

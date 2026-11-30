@@ -1,0 +1,659 @@
+/* Variáveis de identidade visual */
+
+:root {
+    --cor-primaria: #171717;
+    --cor-texto: #262626;
+    --cor-texto-suave: #525252;
+    --cor-fundo: #f5f5f5;
+    --cor-card: #ffffff;
+    --cor-borda: #d4d4d4;
+    --espacamento: 1rem;
+    --raio: 6px;
+    --fonte-principal: Arial, sans-serif;
+}
+
+/* Estilização geral da página */
+
+/* Utilização de rem para respeitar as preferências
+de tamanho de fonte do usuário. */
+
+body {
+    font-family: var(--fonte-principal);
+    font-size: 1rem;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* Cabeçalho principal */
+
+#cabecalho-principal {
+    background-color: var(--cor-primaria);
+    color: var(--cor-card);
+    padding: 2rem;
+    text-align: center;
+}
+
+#cabecalho-principal h1 {
+    font-size: 2rem;
+}
+
+#cabecalho-principal p {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* Área principal */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--espacamento);
+}
+
+/* Cards de conteúdo */
+
+.card {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 1.5rem;
+    margin-bottom: var(--espacamento);
+}
+
+/* Combinador filho direto: estiliza apenas os títulos
+diretamente subordinados aos cards. */
+
+.card > h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--espacamento);
+}
+
+/* Dimensionamento da imagem e do vídeo */
+
+img, video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1rem auto;
+    border-radius: var(--raio);
+}
+
+/* Rodapé */
+
+footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2.5rem;
+    color: var(--cor-texto-suave);
+    font-size: 0.875rem;
+    text-align: left;
+}
+
+/* Grupos de campos do formulário */
+
+fieldset {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: var(--espacamento);
+    margin-bottom: var(--espacamento);
+    min-width: 0;
+}
+
+legend {
+    font-weight: 600;
+    padding: 0 0.5rem;
+    color: var(--cor-primaria);
+}
+
+/* Campos de preenchimento */
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="tel"],
+select {
+    font-family: var(--fonte-principal);
+    font-size: 0.9rem;
+    padding: 0.5rem;
+    margin: 0.25rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    max-width: 100%;
+}
+
+/* Controles de seleção */
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--cor-primaria);
+    margin-right: 0.25rem;
+    cursor: pointer;
+}
+
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    margin-right: 0.75rem;
+    cursor: pointer;
+}
+
+/* Botões do sistema */
+
+.botao {
+    background-color: var(--cor-primaria);
+    color: var(--cor-card);
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--cor-primaria);
+    border-radius: var(--raio);
+    cursor: pointer;
+}
+
+.botao:hover {
+    background-color: var(--cor-texto-suave);
+}
+
+/* Listas de informações */
+
+.lista-informacoes {
+    list-style-type: square;
+    padding-left: 1.5rem;
+    margin-bottom: var(--espacamento);
+}
+
+.lista-informacoes li {
+    margin-bottom: 0.25rem;
+}
+
+/* Tabela de acompanhamento das obras */
+
+.tabela-obras {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--espacamento);
+}
+
+.tabela-obras caption {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 0.5rem;
+}
+
+.tabela-obras th,
+.tabela-obras td {
+    border: 1px solid var(--cor-borda);
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.tabela-obras th {
+    background-color: var(--cor-primaria);
+    color: var(--cor-card);
+}
+
+/* Estados dos links — ordem LoVe/HAte */
+
+a:link {
+    color: var(--cor-primaria);
+    text-decoration: underline;
+}
+
+a:visited {
+    color: var(--cor-texto-suave);
+}
+
+a:hover {
+    color: #737373;
+}
+
+a:active {
+    color: #000000;
+}
+
+/* Aula 07 - Barra de navegação com Flexbox */
+/* Aula 08 - Barra de navegação */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--cor-card);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 1rem 2rem;
+
+    /* Sticky mantém a navegação disponível durante a rolagem,
+    preservando sua posição inicial no fluxo da página. */
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem;
+    border-radius: var(--raio);
+}
+
+.menu a:hover {
+    background-color: var(--cor-fundo);
+}
+
+.menu a:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+}
+
+/* Aula 07 - Grade responsiva de indicadores */
+
+.grade-indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--espacamento);
+    margin-top: var(--espacamento);
+    margin-bottom: var(--espacamento);
+}
+
+.indicador {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 1.5rem;
+}
+
+.indicador h4 {
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
+
+.indicador p {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+#acompanhamento h3 {
+    font-size: 1.2rem;
+}
+
+/* Diferencia visualmente os indicadores de posição ímpar */
+
+.indicador:nth-child(odd) {
+    background-color: var(--cor-fundo);
+}
+
+/* Aula 07 - Organização dos campos do formulário */
+
+.grade-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--espacamento);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.campo input {
+    width: 100%;
+    margin: 0;
+}
+
+/* Aula 07 - Organização dos controles de seleção */
+
+.grupo-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.opcao input,
+.opcao label {
+    margin: 0;
+}
+
+/* Aula 07 - Organização das etapas previstas em duas colunas */
+
+.grade-etapas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(9, auto);
+    grid-auto-flow: column;
+    gap: 0.5rem 2rem;
+}
+
+@media (max-width: 700px) {
+    .grade-etapas {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+}
+
+/* Identificação do sistema na navbar */
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--cor-primaria);
+}
+
+/* Estado ativo do menu */
+
+.menu a.ativo {
+    border-bottom: 2px solid var(--cor-primaria);
+}
+
+/* Aula 08 - Menu dropdown */
+
+.tem-dropdown {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    list-style: none;
+    padding: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tem-dropdown:hover .dropdown,
+.tem-dropdown:focus-within .dropdown {
+    display: block;
+}
+
+/* Aula 08 - Menu hambúrguer */
+
+.menu-hamburguer {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-hamburguer .barra {
+    width: 24px;
+    height: 3px;
+    background-color: var(--cor-primaria);
+}
+
+@media (max-width: 640px) {
+
+    .menu-hamburguer {
+        display: flex;
+    }
+
+    .menu {
+        display: none;
+    }
+}
+
+/* Padronização dos estados do logo */
+
+.logo:link,
+.logo:visited {
+    color: var(--cor-primaria);
+    text-decoration: none;
+}
+
+/* Compensação da altura da navbar sticky */
+
+html {
+    scroll-padding-top: 6rem;
+}
+
+/* Aula 11 - Classificação da execução física das obras */
+
+.fase-nao-iniciada {
+    color: #737373;
+    background-color: #f5f5f5;
+    font-weight: 600;
+}
+
+.fase-inicial {
+    color: #b45309;
+    background-color: #fff7ed;
+    font-weight: 600;
+}
+
+.fase-avancada {
+    color: #2563eb;
+    background-color: #eff6ff;
+    font-weight: 600;
+}
+
+.fase-integral {
+    color: #15803d;
+    background-color: #f0fdf4;
+    font-weight: 600;
+}
+
+/* Aula 11 - Resumo das obras */
+
+#resumo-obras {
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 1rem;
+    margin-bottom: var(--espacamento);
+    font-weight: 600;
+}
+
+/* Aula 12 - Botões de revisão das obras */
+
+.botao-revisao {
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.botao-revisao:hover {
+    background-color: var(--cor-fundo);
+}
+
+.botao-revisao[aria-pressed="true"] {
+    background-color: #fff7ed;
+    color: #b45309;
+    border-color: #b45309;
+    font-weight: 600;
+}
+
+.botao-revisao:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 3px;
+}
+
+/* Aula 12 - Funcionamento do menu hambúrguer */
+
+.menu-hamburguer:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+
+    .menu.aberto {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 1rem;
+        background-color: var(--cor-card);
+        border-bottom: 1px solid var(--cor-borda);
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .menu .dropdown {
+        position: static;
+        min-width: 0;
+        box-shadow: none;
+    }
+
+}
+
+/* Aula 12 - Responsividade da tabela */
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: var(--espacamento);
+}
+
+.tabela-responsiva .tabela-obras {
+    min-width: 750px;
+    margin-bottom: 0;
+}
+
+.tabela-responsiva:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+
+    .grade-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 1rem;
+        min-width: 0;
+    }
+
+    .campo input,
+    select {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+}
+
+/* Aula 12 - Campo de busca */
+
+.campo-busca {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: var(--espacamento);
+}
+
+.campo-busca label {
+    font-weight: 600;
+}
+
+#busca-obras {
+    width: 100%;
+    max-width: 400px;
+    font-family: var(--fonte-principal);
+    font-size: 0.9rem;
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+}
+
+#busca-obras:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+#mensagem-cadastro {
+    margin-top: var(--espacamento);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Aula 05 - Ícone SVG da navegação */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icone-logo {
+    width: 1.75rem;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* Aula 05 - Gráfico em Canvas */
+
+.painel-grafico {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: var(--espacamento);
+    margin-bottom: var(--espacamento);
+}
+
+.painel-grafico h3 {
+    margin-bottom: var(--espacamento);
+}
+
+#grafico-obras {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Animação dos indicadores */
+
+.indicador {
+    transition: transform 0.2s ease;
+}
+
+.indicador:hover {
+    transform: translateY(-3px);
+}

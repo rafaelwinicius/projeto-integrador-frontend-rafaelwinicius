@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acompanhamento de obras</title>
+    <link rel="icon" href="data:,">
 
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
@@ -48,13 +49,12 @@
 
         </ul>
 
-        <button
-            type="button"
+        <button type="button"
             class="menu-hamburguer"
             aria-label="Abrir menu"
             aria-expanded="false"
-            aria-controls="menu-principal"
-        >
+            aria-controls="menu-principal">
+
             <span class="barra"></span>
             <span class="barra"></span>
             <span class="barra"></span>
@@ -64,7 +64,7 @@
     <main>
         <section class="card" id="cadastro">
             <h2>Seção 1: Cadastro de Obra</h2>
-            <form>
+            <form id="form-cadastro-obra">
                 <fieldset>
                     <legend>Informações contratuais</legend>
 
@@ -103,7 +103,7 @@
 
                         <div class="campo">
                             <label for="valor-contratado">Valor contratado (R$)*:</label>
-                            <input type="number" id="valor-contratado" name="valor-contratado" required>
+                            <input type="number" id="valor-contratado" name="valor-contratado" min="0.01" step="0.01" required>
                         </div>
 
                     </div>
@@ -256,6 +256,8 @@
 
                 <button type="submit" class="botao">Cadastrar obra</button>
 
+                <p id="mensagem-cadastro" role="status"></p>
+
             </form>
         </section>
         <section class="card" id="acompanhamento">
@@ -266,22 +268,27 @@
 
                     <article class="indicador">
                         <h4>Obras cadastradas</h4>
-                        <p>5</p>
+                        <p id="indicador-total">0</p>
+                    </article>
+
+                    <article class="indicador">
+                        <h4>Não iniciadas</h4>
+                        <p id="indicador-nao-iniciadas">0</p>
                     </article>
 
                     <article class="indicador">
                         <h4>Em execução</h4>
-                        <p>3</p>
+                        <p id="indicador-em-execucao">0</p>
                     </article>
 
                     <article class="indicador">
                         <h4>Paralisadas</h4>
-                        <p>1</p>
+                        <p id="indicador-paralisadas">0</p>
                     </article>
 
                     <article class="indicador">
                         <h4>Concluídas</h4>
-                        <p>1</p>
+                        <p id="indicador-concluidas">0</p>
                     </article>
 
                 </div>
@@ -291,27 +298,41 @@
                 <li>Controle de prazos;</li>
                 <li>Medições.</li>
             </ul>
-            <table class="tabela-obras" id="situacao-obras">
 
-                <caption>Situação das obras</caption>
+            <div class="campo-busca">
+                <label for="busca-obras">Buscar obra:</label>
 
-                <thead>
-                    <tr>
-                        <th scope="col">Obra</th>
-                        <th scope="col">Situação</th>
-                        <th scope="col">Executado</th>
-                        <th scope="col">Restante</th>
-                        <th scope="col">Classificação</th>
-                    </tr>
-                </thead>
+                <input type="search"
+                    id="busca-obras"
+                    placeholder="Digite o nome da obra">
+            </div>
 
-                <tbody id="resultado-obras">
-                    <!-- Linhas geradas pelo JavaScript -->
-                </tbody>
+            <div class="tabela-responsiva" tabindex="0" role="region" aria-label="Tabela de situação das obras">
 
-            </table>
+                <table class="tabela-obras" id="situacao-obras">
 
-            <p id="resumo-obras"></p>
+                    <caption>Situação das obras</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Obra</th>
+                            <th scope="col">Situação</th>
+                            <th scope="col">Executado</th>
+                            <th scope="col">Restante</th>
+                            <th scope="col">Classificação</th>
+                            <th scope="col">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultado-obras">
+                        <!-- Linhas geradas pelo JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+<p id="resumo-obras" aria-live="polite"></p>
             <a href="https://transparencia.codata.pb.gov.br/obras" target="_blank" rel="noopener noreferrer">
                 Clique no link para verificar mais informações
             </a>
